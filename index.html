@@ -87,22 +87,32 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
-        <a href="#inicio" class="nav-link active">Inicio</a>
-        <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#porque" class="nav-link">Por qué nosotros</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <div class="nav-head" aria-hidden="true">
+          <span class="nav-head-title">Menú</span>
+          <span class="nav-head-gear"><i data-lucide="settings"></i></span>
+        </div>
+        <a href="#inicio" class="nav-link active"><span class="nav-ico" aria-hidden="true"><i data-lucide="house"></i></span><span class="nav-text">Inicio</span><i data-lucide="chevron-right" class="nav-arrow" aria-hidden="true"></i></a>
+        <a href="#servicios" class="nav-link"><span class="nav-ico" aria-hidden="true"><i data-lucide="wrench"></i></span><span class="nav-text">Servicios</span><i data-lucide="chevron-right" class="nav-arrow" aria-hidden="true"></i></a>
+        <a href="#porque" class="nav-link"><span class="nav-ico" aria-hidden="true"><i data-lucide="award"></i></span><span class="nav-text">Por qué nosotros</span><i data-lucide="chevron-right" class="nav-arrow" aria-hidden="true"></i></a>
+        <a href="#contacto" class="nav-link"><span class="nav-ico" aria-hidden="true"><i data-lucide="phone"></i></span><span class="nav-text">Contacto</span><i data-lucide="chevron-right" class="nav-arrow" aria-hidden="true"></i></a>
         <a href="#contacto" class="nav-cta">
           <i data-lucide="message-circle" aria-hidden="true"></i>
           Cotizar ahora
         </a>
+        <div class="nav-info">
+          <a href="tel:+573013133740" class="nav-info-item"><i data-lucide="phone-call" aria-hidden="true"></i>+57 301 313 3740</a>
+          <span class="nav-info-item"><i data-lucide="clock" aria-hidden="true"></i>Lun – Sáb · 7:00 a.m. – 5:00 p.m.</span>
+          <span class="nav-info-item"><i data-lucide="map-pin" aria-hidden="true"></i>Cra. 21 #28-39, Sabanalarga</span>
+          <span class="nav-status"><span class="nav-status-dot"></span>Atendiendo a domicilio</span>
+        </div>
       </nav>
 
       <div class="header-actions">
         <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Cambiar tema">
           <i data-lucide="moon" id="themeIcon"></i>
         </button>
-        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-          <i data-lucide="menu" id="menuIcon"></i>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
 

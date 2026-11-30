@@ -66,34 +66,49 @@
   var nav = $('#nav');
   var navBackdrop = $('#navBackdrop');
   var navToggle = $('#navToggle');
-  var menuIcon = $('#menuIcon');
+  // The topbar pushes the header down until the page scrolls, so the panel
+  // starts at the header's real bottom edge instead of a fixed offset.
+  function syncNavTop() {
+    var bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    rootEl.style.setProperty('--nav-top', bottom + 'px');
+  }
+
+  // Stagger index for the entrance animation of each menu item
+  $$('.nav-link, .nav-cta, .nav-info > *', nav).forEach(function (el, i) {
+    el.style.setProperty('--i', i);
+  });
 
   function openNav() {
+    syncNavTop();
     nav.classList.add('open');
     navBackdrop.classList.add('show');
+    header.classList.add('nav-open');
     navToggle.setAttribute('aria-expanded', 'true');
     navToggle.setAttribute('aria-label', 'Cerrar menú');
-    if (menuIcon) menuIcon.setAttribute('data-lucide', 'x');
-    initIcons();
     document.body.style.overflow = 'hidden';
   }
 
   function closeNav() {
     nav.classList.remove('open');
     navBackdrop.classList.remove('show');
+    header.classList.remove('nav-open');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Abrir menú');
-    if (menuIcon) menuIcon.setAttribute('data-lucide', 'menu');
-    initIcons();
     document.body.style.overflow = '';
   }
+
+  window.addEventListener('resize', function () {
+    if (!nav.classList.contains('open')) return;
+    if (window.innerWidth > 980) closeNav();
+    else syncNavTop();
+  });
 
   navToggle.addEventListener('click', function () {
     nav.classList.contains('open') ? closeNav() : openNav();
   });
 
   navBackdrop.addEventListener('click', closeNav);
-  $$('.nav-link', nav).forEach(function (link) {
+  $$('.nav-link, .nav-cta', nav).forEach(function (link) {
     link.addEventListener('click', closeNav);
   });
 

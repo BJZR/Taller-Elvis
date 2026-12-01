@@ -3,6 +3,13 @@
    Mobile-first · dark mode + reduced motion · a11y
    ============================================================ */
 
+/* Quitar el destello azul al tocar en móviles */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
 :root {
   /* Brand */
   --brand: #15803d;
@@ -249,7 +256,26 @@ button {
   width: 30px;
   height: 30px;
   color: var(--accent);
-  animation: spin 9s linear infinite;
+  transform-origin: 50% 50%;
+  animation: gear-turn 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
+}
+
+.brand:hover .brand-gear {
+  animation-duration: 1.6s;
+}
+
+/* Engranaje: gira por pasos con un pequeño rebote mecánico */
+@keyframes gear-turn {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(95deg); }
+  25%  { transform: rotate(90deg); }
+  45%  { transform: rotate(185deg); }
+  50%  { transform: rotate(180deg); }
+  70%  { transform: rotate(275deg); }
+  75%  { transform: rotate(270deg); }
+  95%  { transform: rotate(365deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .brand-wrench {
